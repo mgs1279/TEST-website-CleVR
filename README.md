@@ -2,7 +2,22 @@
 
 Testontwerp voor een vernieuwde, verkoopgerichte versie van clevr.net.
 
-- `index.html`: de complete homepage (HTML + CSS in één bestand, geen build-stap)
-- `netlify.toml`: vertelt Netlify dat de site direct uit de hoofdmap komt
+## Pagina's
+- `index.html` home
+- `ggz.html` VR-behandeling in de GGZ
+- `training.html` forensische zorg, agressie en professionele training
+- `onderzoek.html` wetenschappelijk bewijs
+- `publicaties.html` doorzoekbare bibliotheek van alle publicaties (gegevens in `assets/publicaties-data.js`)
+- `over-ons.html` verhaal, tijdlijn en partners
+- `nieuws.html` nieuws en media (met filter)
+- `vacatures.html` werken bij CleVR
+- `contact.html` demo-aanvraag (Netlify Forms) en contactgegevens
+- `bedankt.html` en `404.html`
 
-Elke wijziging op `main` wordt door Netlify automatisch opnieuw online gezet.
+## Opbouw
+- `assets/style.css` alle opmaak, gedeeld door alle pagina's
+- `assets/main.js` mobiel menu, nieuwsfilter en formulier
+- `img/` foto's, zie `img/README.md` voor welke bestanden nodig zijn
+
+Geen build-stap: Netlify publiceert de map zoals hij is. Elke wijziging op `main` gaat automatisch live.
+Het demo-formulier werkt via Netlify Forms: aanvragen verschijnen in Netlify onder **Forms**.
