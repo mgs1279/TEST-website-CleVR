@@ -7,6 +7,7 @@ Testontwerp voor een vernieuwde, verkoopgerichte versie van clevr.net.
 - `ggz.html` VR-behandeling in de GGZ
 - `training.html` forensische zorg, agressie en professionele training
 - `onderzoek.html` wetenschappelijk bewijs
+- `publicaties.html` doorzoekbare bibliotheek van alle publicaties (gegevens in `assets/publicaties-data.js`)
 - `over-ons.html` verhaal, tijdlijn en partners
 - `nieuws.html` nieuws en media (met filter)
 - `vacatures.html` werken bij CleVR
