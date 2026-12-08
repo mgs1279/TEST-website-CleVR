@@ -1,6 +1,7 @@
 # Foto's
 
-Zet hier de foto's van de huidige clevr.net (of nieuwe foto's) met precies deze bestandsnamen.
+De meeste foto's komen nu uit het productoverzicht van CleVR. Nog ontbrekend: team.jpg, werken-bij.jpg en revalidatie-senseglove.jpg.
+Wil je een foto vervangen, gebruik dan precies dezelfde bestandsnaam.
 Zolang een foto ontbreekt, toont de site een blauw-groen verloop op die plek.
 
 | Bestand | Waar | Wat erop past |
