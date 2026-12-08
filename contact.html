@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact en demo aanvragen | CleVR</title>
+<meta name="description" content="Plan een vrijblijvende demo van CleVR of neem contact op met ons team in Delft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo" aria-label="CleVR, naar de homepage">Cle<span>VR</span></a>
+    <nav class="menu" aria-label="Hoofdmenu"><a href="ggz.html">Behandeling</a><a href="training.html">Training</a><a href="onderzoek.html">Onderzoek</a><a href="over-ons.html">Over ons</a><a href="nieuws.html">Nieuws</a><a href="contact.html">Contact</a></nav>
+    <a href="contact.html#demo" class="btn btn-primary">Plan een demo</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+
+<section class="page-hero" id="demo"><div class="wrap split" style="align-items:start">
+  <div>
+    <p class="crumb"><a href="index.html">Home</a> / Contact</p>
+    <h1>Plan een vrijblijvende demo</h1>
+    <p class="lead">Zie in 30 minuten wat VR voor uw cliënten, studenten of onderzoek kan doen. Online of bij u op locatie.</p>
+    <ul class="list" style="margin-top:22px">
+      <li>Live demo van scenario's voor uw doelgroep</li>
+      <li>Advies over inrichting, training en vergoeding</li>
+      <li>U spreekt direct met een specialist</li>
+    </ul>
+    <div class="box" style="margin-top:30px">
+      <h3>Contactgegevens</h3>
+      <p class="muted">CleVR B.V., Delft<br>Adres: <i>nog invullen</i><br>Telefoon: <i>nog invullen</i><br>E-mail: <i>nog invullen</i><br>X / Twitter: @clevrbv</p>
+    </div>
+  </div>
+  <form class="lead-form" name="demo" method="POST" data-netlify="true" netlify-honeypot="website" action="/bedankt.html">
+    <input type="hidden" name="form-name" value="demo">
+    <p hidden><label>Niet invullen <input name="website"></label></p>
+    <div class="row">
+      <div><label for="naam">Naam</label><input id="naam" name="naam" required autocomplete="name"></div>
+      <div><label for="org">Organisatie</label><input id="org" name="organisatie" autocomplete="organization"></div>
+    </div>
+    <div class="row">
+      <div><label for="mail">E-mail</label><input id="mail" name="email" type="email" required autocomplete="email"></div>
+      <div><label for="tel">Telefoon</label><input id="tel" name="telefoon" type="tel" autocomplete="tel" placeholder="Optioneel"></div>
+    </div>
+    <label for="interesse">Ik ben geïnteresseerd in</label>
+    <select id="interesse" name="interesse"><option>VR-behandeling in de GGZ</option><option>Forensische zorg & agressie</option><option>Professionele training</option><option>Wetenschappelijk onderzoek</option><option>Werken bij CleVR</option><option>Anders</option></select>
+    <label for="bericht">Bericht</label>
+    <textarea id="bericht" name="bericht" rows="4" placeholder="Waar wilt u VR voor inzetten?"></textarea>
+    <button class="btn btn-primary" type="submit">Plan mijn demo</button>
+    <p class="form-ok">Bedankt! In deze testversie wordt nog niets verstuurd. Op Netlify komt uw aanvraag binnen in het Forms-overzicht.</p>
+  </form>
+</div></section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" style="color:#fff">Cle<span>VR</span></div>
+        <p style="margin-top:12px;max-width:320px">Interactieve virtual reality voor behandeling en training. Ontstaan uit onderzoek van TU Delft en de Universiteit van Amsterdam, sinds 2010.</p>
+      </div>
+      <div><h4>Oplossingen</h4><a href="ggz.html">VR-behandeling GGZ</a><a href="training.html">Training & forensisch</a><a href="onderzoek.html">Onderzoek</a></div>
+      <div><h4>CleVR</h4><a href="over-ons.html">Over ons</a><a href="nieuws.html">Nieuws & media</a><a href="vacatures.html">Werken bij</a></div>
+      <div><h4>Contact</h4><a href="contact.html#demo">Plan een demo</a><a href="contact.html">Contactgegevens</a><a href="https://twitter.com/clevrbv">X / Twitter @clevrbv</a></div>
+    </div>
+    <div class="copy"><span>© <span class="year">2026</span> CleVR B.V. · Delft</span><span>Software gecertificeerd als medisch hulpmiddel (CE)</span></div>
+  </div>
+</footer>
+<script src="assets/main.js"></script>
+</body>
+</html>

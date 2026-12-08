@@ -1,0 +1,16 @@
+# Foto's
+
+Zet hier de foto's van de huidige clevr.net (of nieuwe foto's) met precies deze bestandsnamen.
+Zolang een foto ontbreekt, toont de site een blauw-groen verloop op die plek.
+
+| Bestand | Waar | Wat erop past |
+|---|---|---|
+| hero-behandeling.jpg | Home, bovenaan | Behandelaar met cliënt met VR-bril |
+| ggz-sessie.jpg | Behandeling | Cliënt in een sessie, of beeld uit een virtuele supermarkt/bus |
+| ggz-dashboard.jpg | Behandeling | Scherm waarmee de behandelaar de sessie bestuurt |
+| training-politie.jpg | Training | Trainingsscenario (bijv. politie of de-escalatie) |
+| revalidatie-senseglove.jpg | Training | SenseGlove / revalidatie |
+| team.jpg | Over ons | Teamfoto |
+| werken-bij.jpg | Werken bij | Kantoor of team aan het werk |
+
+Tip: liggend formaat, minimaal 1600 px breed, JPG, kleiner dan 400 KB.
