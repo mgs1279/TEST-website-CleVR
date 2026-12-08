@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CleVR | Virtual reality therapie en training die werkt</title>
+<meta name="claude:search" content="Prototype van een vernieuwde, verkoopgerichte bedrijfswebsite voor VR-therapie en VR-training. Bevat een hero met demo-knop, oplossingen per doelgroep, werkwijze, wetenschap, FAQ en een demo-aanvraagformulier. Moderne blauwe landingspagina in het Nederlands.">
+<meta name="description" content="CleVR ontwikkelt evidence-based VR-software voor de GGZ en voor professionele training. Gecertificeerd medisch hulpmiddel, ontwikkeld met TU Delft en UvA.">
+<style>
+  :root{
+    --ink:#0f1b2d; --ink-2:#44516a; --line:#e3e8f0; --bg:#ffffff; --bg-soft:#f5f8fc;
+    --brand:#2563eb; --brand-dark:#1d4ed8; --accent:#14b8a6; --warm:#f59e0b;
+    --radius:18px; --shadow:0 10px 30px rgba(15,27,45,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+  h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+  .lead{font-size:19px;color:var(--ink-2);max-width:640px}
+  section{padding:96px 0}
+  .center{text-align:center}.center .lead{margin:0 auto}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:650;font-size:16px;transition:.2s;border:2px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px)}
+  .btn-ghost{border-color:var(--line);background:#fff}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-weight:800;font-size:24px;letter-spacing:-.03em}
+  .logo span{color:var(--brand)}
+  .menu{display:flex;gap:30px;font-size:15px;font-weight:550;color:var(--ink-2)}
+  .menu a:hover{color:var(--brand)}
+  @media(max-width:860px){.menu{display:none}}
+
+  /* Hero */
+  .hero{padding:80px 0 96px;background:radial-gradient(1200px 500px at 85% -10%,#dbeafe 0,transparent 60%),radial-gradient(800px 400px at -10% 110%,#ccfbf1 0,transparent 60%)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(38px,5.4vw,62px);margin-bottom:22px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 26px}
+  .checks{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
+  .checks span::before{content:"✓";color:var(--accent);font-weight:800;margin-right:6px}
+  .visual{position:relative;aspect-ratio:1/1;border-radius:28px;background:linear-gradient(145deg,#1e3a8a,#0f766e);box-shadow:var(--shadow);overflow:hidden}
+  .visual svg{position:absolute;inset:0;width:100%;height:100%}
+  .float{position:absolute;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);font-size:14px;font-weight:600}
+  .float small{display:block;font-weight:500;color:var(--ink-2);font-size:12px}
+  .f1{left:-18px;bottom:40px}.f2{right:-14px;top:36px}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.visual{max-width:460px}.f1{left:10px}.f2{right:10px}}
+
+  /* Logos */
+  .trust{padding:40px 0;border-bottom:1px solid var(--line)}
+  .trust p{text-align:center;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8592a8;margin-bottom:20px}
+  .logos{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;font-weight:750;font-size:18px;color:#95a1b5}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:-1px}
+  .stat{padding:28px;border-radius:var(--radius);background:var(--bg-soft);text-align:center}
+  .stat b{display:block;font-size:38px;letter-spacing:-.03em;color:var(--brand)}
+  .stat span{font-size:15px;color:var(--ink-2)}
+  @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* Problem / solution */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .pain{list-style:none;margin-top:22px}
+  .pain li{padding:14px 0 14px 34px;border-bottom:1px solid var(--line);position:relative;color:var(--ink-2)}
+  .pain li::before{content:"✕";position:absolute;left:0;color:#ef4444;font-weight:800}
+  .gain li::before{content:"✓";color:var(--accent)}
+  .box{background:var(--bg-soft);border-radius:24px;padding:40px}
+  @media(max-width:860px){.split{grid-template-columns:1fr}}
+
+  /* Solutions cards */
+  .bg-soft{background:var(--bg-soft)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:.25s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+  .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;margin-bottom:20px;background:#e0ecff}
+  .card h3{font-size:21px;margin-bottom:10px}
+  .card p{color:var(--ink-2);font-size:16px;flex:1}
+  .card ul{list-style:none;margin:16px 0 20px;font-size:15px}
+  .card ul li{padding:4px 0}.card ul li::before{content:"→ ";color:var(--brand);font-weight:700}
+  .card a.more{font-weight:650;color:var(--brand)}
+  @media(max-width:900px){.cards{grid-template-columns:1fr}}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;counter-reset:s}
+  .step{position:relative;padding-top:56px}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+  .step h3{font-size:18px;margin-bottom:6px}.step p{color:var(--ink-2);font-size:15px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+
+  /* Testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+  .quote{background:#fff;border-radius:var(--radius);padding:30px;border:1px solid var(--line)}
+  .quote p{font-size:16px;margin-bottom:18px}
+  .who{display:flex;gap:12px;align-items:center;font-size:14px}
+  .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent))}
+  .who small{display:block;color:var(--ink-2)}
+  .placeholder{display:inline-block;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:6px;margin-bottom:12px}
+  @media(max-width:900px){.quotes{grid-template-columns:1fr}}
+
+  /* Evidence band */
+  .band{background:var(--ink);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  .band p{color:#c3cde0}
+  .band .btn-ghost{background:transparent;color:#fff;border-color:#3b4a66}
+  @media(max-width:860px){.band{grid-template-columns:1fr;padding:36px}}
+
+  /* FAQ */
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{font-weight:650;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+  summary::after{content:"+";color:var(--brand);font-size:24px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--ink-2);margin-top:10px}
+  .faq{max-width:780px;margin:40px auto 0}
+
+  /* Contact */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  form{background:#fff;border-radius:24px;padding:36px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+  input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--bg-soft)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);background:#fff}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .btn{width:100%;justify-content:center;margin-top:22px}
+  .note{font-size:13px;color:var(--ink-2);margin-top:12px;text-align:center}
+  .perks{list-style:none;margin-top:26px}
+  .perks li{padding:10px 0 10px 34px;position:relative}
+  .perks li::before{content:"✓";position:absolute;left:0;width:22px;height:22px;border-radius:50%;background:#ccfbf1;color:#0f766e;font-size:13px;font-weight:800;display:grid;place-items:center;top:12px}
+  @media(max-width:860px){.contact{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+
+  footer{background:var(--ink);color:#aab6cc;padding:56px 0 32px;font-size:15px}
+  .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+  footer h4{color:#fff;margin-bottom:12px;font-size:15px}
+  footer a{display:block;padding:3px 0}footer a:hover{color:#fff}
+  .copy{border-top:1px solid #24324a;margin-top:40px;padding-top:24px;font-size:13px}
+  @media(max-width:860px){.foot{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><nav>
+    <a href="#" class="logo">Cle<span>VR</span></a>
+    <div class="menu">
+      <a href="#oplossingen">Oplossingen</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#bewijs">Wetenschap</a>
+      <a href="#ervaringen">Ervaringen</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#contact" class="btn btn-primary">Plan een demo</a>
+  </nav></div>
+</header>
+
+<!-- HERO: één heldere belofte + primaire CTA -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Virtual reality voor zorg & training</span>
+      <h1>Behandel en train in de situaties die <em>er echt toe doen</em>.</h1>
+      <p class="lead">CleVR maakt interactieve VR-omgevingen waarmee therapeuten angst, psychose en sociale problemen veilig in de behandelkamer aanpakken, en waarmee professionals lastige situaties oefenen voordat ze die op straat tegenkomen.</p>
+      <div class="cta">
+        <a href="#contact" class="btn btn-primary">Plan een gratis demo →</a>
+        <a href="#oplossingen" class="btn btn-ghost">Bekijk de oplossingen</a>
+      </div>
+      <div class="checks">
+        <span>Gecertificeerd medisch hulpmiddel</span>
+        <span>Evidence-based</span>
+        <span>Sinds 2010 uit Delft</span>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs>
+        <g stroke="rgba(255,255,255,.12)" fill="none">
+          <path d="M0 300 L200 200 L400 300"/><path d="M0 340 L200 200 L400 340"/><path d="M0 380 L200 200 L400 380"/>
+          <path d="M100 400 L200 200"/><path d="M300 400 L200 200"/><path d="M200 400 L200 200"/>
+        </g>
+        <rect x="95" y="150" rx="38" width="210" height="100" fill="url(#g)"/>
+        <rect x="118" y="172" rx="22" width="72" height="56" fill="#0f1b2d" opacity=".85"/>
+        <rect x="210" y="172" rx="22" width="72" height="56" fill="#0f1b2d" opacity=".85"/>
+        <circle cx="154" cy="200" r="9" fill="#5eead4"/><circle cx="246" cy="200" r="9" fill="#5eead4"/>
+        <path d="M95 190 Q60 190 60 230" stroke="url(#g)" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M305 190 Q340 190 340 230" stroke="url(#g)" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="float f2">Sessie 8 van 16<small>Exposure: drukke bus</small></div>
+      <div class="float f1">Live bijsturen<small>Therapeut regelt drukte en reacties</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF: logo's direct onder de hero -->
+<div class="trust">
+  <div class="wrap">
+    <p>Ontwikkeld en onderzocht met</p>
+    <div class="logos"><span>TU Delft</span><span>Universiteit van Amsterdam</span><span>UMCG</span><span>Martini Ziekenhuis</span><span>YES!Delft</span></div>
+  </div>
+</div>
+
+<section style="padding-top:64px;padding-bottom:0">
+  <div class="wrap stats">
+    <div class="stat"><b>2010</b><span>actief in VR-therapie</span></div>
+    <div class="stat"><b>50+</b><span>wetenschappelijke publicaties</span></div>
+    <div class="stat"><b>CE</b><span>medisch hulpmiddel</span></div>
+    <div class="stat"><b>[xx]</b><span>instellingen in gebruik (invullen)</span></div>
+  </div>
+</section>
+
+<!-- PROBLEEM → OPLOSSING -->
+<section>
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Het probleem</span>
+      <h2>Exposure buiten de praktijk kost tijd, geld en controle.</h2>
+      <ul class="pain">
+        <li>Therapeuten gaan met cliënten naar vliegvelden, winkelcentra of hoge gebouwen</li>
+        <li>Situaties zijn niet te herhalen of stap voor stap op te bouwen</li>
+        <li>Cliënten haken af omdat de drempel te hoog is</li>
+        <li>Trainees oefenen lastige gesprekken pas als het echt is</li>
+      </ul>
+    </div>
+    <div class="box">
+      <span class="eyebrow">Met CleVR</span>
+      <h2 style="font-size:28px">De wereld komt naar de behandelkamer.</h2>
+      <ul class="pain gain">
+        <li>Elke situatie op afroep: bus, café, vliegtuig, balkon</li>
+        <li>De therapeut stuurt live: drukte, reacties, moeilijkheid</li>
+        <li>Veilig herhalen tot het werkt</li>
+        <li>Meetbare voortgang per sessie</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OPLOSSINGEN per doelgroep -->
+<section id="oplossingen" class="bg-soft">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Oplossingen</span>
+      <h2>Eén platform, drie toepassingen</h2>
+      <p class="lead">Kies wat bij uw organisatie past. Alles werkt met dezelfde hardware en hetzelfde vertrouwde supportteam.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🧠</div>
+        <h3>GGZ & psychologische behandeling</h3>
+        <p>VR-exposuretherapie en VR-CGT voor angststoornissen en psychose, volledig in de behandelkamer.</p>
+        <ul><li>Vliegangst & hoogtevrees</li><li>Sociale angst & claustrofobie</li><li>Psychose & paranoia</li></ul>
+        <a class="more" href="#contact">Demo voor de GGZ →</a>
+      </div>
+      <div class="card">
+        <div class="icon">🏥</div>
+        <h3>Ziekenhuis & pijnafleiding</h3>
+        <p>Immersieve afleiding voor kinderen en jongeren tijdens pijnlijke behandelingen, zoals wondzorg bij brandwonden.</p>
+        <ul><li>Minder angst bij procedures</li><li>Snel in te zetten aan bed</li><li>Ontwikkeld met het Martini Ziekenhuis</li></ul>
+        <a class="more" href="#contact">Meer over zorg →</a>
+      </div>
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>Training & opleiding</h3>
+        <p>Realistische scenario's voor professionals die onder druk moeten presteren, zoals politie en hulpverleners.</p>
+        <ul><li>Gespreksvoering & de-escalatie</li><li>Aanhoudingen oefenen</li><li>Omgaan met verwarde personen</li></ul>
+        <a class="more" href="#contact">Demo voor opleidingen →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WERKWIJZE: drempel verlagen -->
+<section id="werkwijze">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Werkwijze</span>
+      <h2>Binnen een paar weken aan de slag</h2>
+      <p class="lead">Geen IT-project, maar een complete oplossing met begeleiding.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Demo & advies</h3><p>We laten zien wat VR in uw praktijk of opleiding oplevert.</p></div>
+      <div class="step"><h3>Pilot op maat</h3><p>We kiezen samen de scenario's en zetten hard- en software klaar.</p></div>
+      <div class="step"><h3>Training</h3><p>Uw team leert in workshops hoe ze sessies effectief begeleiden.</p></div>
+      <div class="step"><h3>Support & groei</h3><p>Ons supportteam helpt en we breiden uit waar het werkt.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WETENSCHAP -->
+<section id="bewijs" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <span class="eyebrow" style="color:#5eead4">Wetenschappelijk onderbouwd</span>
+        <h2>Ruim een decennium onderzoek, niet alleen mooie beelden.</h2>
+        <p>Onze software is ontwikkeld en getest samen met universiteiten en GGZ-instellingen. Grootschalig onderzoek naar VR-therapie bij psychose liet zien dat achterdocht en angst in het dagelijks leven sterk afnemen, ook drie maanden na de behandeling.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <a href="#contact" class="btn btn-primary" style="justify-content:center">Vraag het onderzoeksoverzicht aan</a>
+        <a href="#faq" class="btn btn-ghost" style="justify-content:center">Veelgestelde vragen</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (placeholders) -->
+<section id="ervaringen" class="bg-soft">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow">Ervaringen</span>
+      <h2>Wat behandelaars en trainers zeggen</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote"><span class="placeholder">Plek voor klantquote</span><p>Hier komt een echte uitspraak van een klant, met naam en functie (met toestemming).</p><div class="who"><div class="avatar"></div><div><b>Naam</b><small>GZ-psycholoog, GGZ-instelling</small></div></div></div>
+      <div class="quote"><span class="placeholder">Plek voor klantquote</span><p>Hier komt een echte uitspraak van een klant, met naam en functie (met toestemming).</p><div class="who"><div class="avatar"></div><div><b>Naam</b><small>Behandelaar angststoornissen</small></div></div></div>
+      <div class="quote"><span class="placeholder">Plek voor klantquote</span><p>Hier komt een echte uitspraak van een klant, met naam en functie (met toestemming).</p><div class="who"><div class="avatar"></div><div><b>Naam</b><small>Docent, opleidingsinstituut</small></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ: bezwaren wegnemen -->
+<section id="faq">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow">FAQ</span><h2>Veelgestelde vragen</h2></div>
+    <div class="faq">
+      <details open><summary>Is CleVR geschikt voor onze behandelaars zonder technische kennis?</summary><p>Ja. De software is gemaakt voor therapeuten en trainers, niet voor IT'ers. In de training leert uw team alles wat nodig is.</p></details>
+      <details><summary>Is de software gecertificeerd?</summary><p>Ja, onze therapiesoftware is gecertificeerd als medisch hulpmiddel en gebaseerd op wetenschappelijk onderzoek.</p></details>
+      <details><summary>Welke hardware hebben we nodig?</summary><p>Wij leveren een complete set van hardware en software, zodat u direct kunt starten. [Specificaties invullen]</p></details>
+      <details><summary>Wat kost het?</summary><p>Dat hangt af van het aantal licenties en toepassingen. Vraag een demo aan, dan ontvangt u een voorstel op maat.</p></details>
+      <details><summary>Kunnen we eerst klein beginnen?</summary><p>Zeker. Veel organisaties starten met een pilot op één afdeling en breiden daarna uit.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / LEADFORM -->
+<section id="contact" class="bg-soft">
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow">Plan een demo</span>
+      <h2>Zie in 30 minuten wat VR voor uw organisatie doet.</h2>
+      <p class="lead">Vrijblijvend, online of op locatie. U spreekt direct met een specialist, niet met een callcenter.</p>
+      <ul class="perks">
+        <li>Live demo van scenario's voor uw doelgroep</li>
+        <li>Advies over een pilot en financiering</li>
+        <li>Binnen 1 werkdag reactie</li>
+      </ul>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Bedankt! We nemen snel contact op ✓';">
+      <div class="row">
+        <div><label for="n">Naam</label><input id="n" required placeholder="Uw naam"></div>
+        <div><label for="o">Organisatie</label><input id="o" placeholder="Naam organisatie"></div>
+      </div>
+      <div class="row">
+        <div><label for="e">E-mail</label><input id="e" type="email" required placeholder="naam@organisatie.nl"></div>
+        <div><label for="t">Telefoon</label><input id="t" type="tel" placeholder="Optioneel"></div>
+      </div>
+      <label for="s">Ik ben geïnteresseerd in</label>
+      <select id="s"><option>GGZ & psychologische behandeling</option><option>Ziekenhuis & pijnafleiding</option><option>Training & opleiding</option><option>Anders / weet ik nog niet</option></select>
+      <label for="m">Bericht (optioneel)</label>
+      <textarea id="m" rows="3" placeholder="Waar wilt u VR voor inzetten?"></textarea>
+      <button class="btn btn-primary" type="submit">Plan mijn gratis demo →</button>
+      <p class="note">Prototype: dit formulier verstuurt nog niets.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="logo" style="color:#fff">Cle<span>VR</span></div><p style="margin-top:12px;max-width:300px">Interactieve virtual reality voor behandeling en training. Ontstaan aan de TU Delft, sinds 2010.</p></div>
+      <div><h4>Oplossingen</h4><a href="#oplossingen">GGZ</a><a href="#oplossingen">Ziekenhuis</a><a href="#oplossingen">Training</a></div>
+      <div><h4>Bedrijf</h4><a href="#bewijs">Wetenschap</a><a href="#ervaringen">Ervaringen</a><a href="#">Nieuws</a><a href="#">Vacatures</a></div>
+      <div><h4>Contact</h4><a href="#contact">Plan een demo</a><a href="#">[adres invullen]</a><a href="#">[telefoon invullen]</a></div>
+    </div>
+    <div class="copy">© CleVR B.V. · Testontwerp / prototype</div>
+  </div>
+</footer>
+</body>
+</html>
