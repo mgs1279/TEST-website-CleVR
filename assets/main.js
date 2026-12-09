@@ -40,3 +40,17 @@
   // Jaartal in de footer
   document.querySelectorAll('.year').forEach(y => y.textContent = new Date().getFullYear());
 }
+
+// YouTube-preview: vervang de afbeelding door de speler zodra iemand klikt
+document.querySelectorAll('.video[data-yt]').forEach(function(el){
+  el.addEventListener('click',function(e){
+    e.preventDefault();
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.yt+'?autoplay=1&rel=0';
+    f.title=el.dataset.title||'Video';
+    f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    f.allowFullscreen=true;
+    var box=document.createElement('div');box.className='video';box.appendChild(f);
+    el.replaceWith(box);
+  },{once:true});
+});
