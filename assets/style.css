@@ -39,7 +39,8 @@ section{padding:clamp(56px,8vw,96px) 0}
 /* Header */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
-.logo{font-weight:800;font-size:26px}.logo span{color:var(--brand)}
+.logo{display:block;line-height:0}.logo img{height:40px;width:auto}
+footer .logo img{height:36px}
 .menu{display:flex;gap:22px;font-size:15px;font-weight:600;color:var(--ink-2)}
 .menu a,.nav>.btn{white-space:nowrap}
 .menu a:hover,.menu a[aria-current]{color:var(--brand)}
