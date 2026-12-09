@@ -186,6 +186,7 @@ footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
 .subnav a:hover{border-color:var(--brand);color:var(--brand)}
 .prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 .prod + .prod{margin-top:72px;padding-top:72px;border-top:1px solid var(--line)}
+.prod + .video + .prod{margin-top:72px;padding-top:72px;border-top:1px solid var(--line)}
 .prod p{color:var(--ink-2)}
 .mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
 .mods .card h3{font-size:19px}
