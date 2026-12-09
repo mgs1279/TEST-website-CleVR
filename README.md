@@ -8,8 +8,10 @@ Testontwerp voor een vernieuwde, verkoopgerichte versie van clevr.net.
 - `coaching.html` sector Coaching
 - `opleiding.html` sector Opleiding & onderwijs
 - `training.html` sector Training van professionals
+- `gehandicaptenzorg.html` sector Gehandicaptenzorg (VRAPT-ID, GroVR, InterAction)
 - `onderzoek.html` wetenschappelijk bewijs
 - `publicaties.html` doorzoekbare bibliotheek van alle publicaties (gegevens in `assets/publicaties-data.js`)
+- `protocollen.html` behandelprotocollen en geaccrediteerde scholing
 - `over-ons.html` verhaal, tijdlijn en partners
 - `nieuws.html` nieuws en media (met filter)
 - `vacatures.html` werken bij CleVR

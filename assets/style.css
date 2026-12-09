@@ -190,7 +190,8 @@ footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
 @media(max-width:900px){.prod{grid-template-columns:minmax(0,1fr);gap:24px}.mods{grid-template-columns:minmax(0,1fr)}}
 
 /* Sectorkeuze */
-.sectors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.sectors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:36px}
+.sectors .sector{grid-column:span 2}.sectors .sector:nth-child(n+4){grid-column:span 3}
 .sector{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.25s}
 .sector:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
 .sector .pic{aspect-ratio:16/10;background-size:cover;background-position:center;background-color:#1c3d8f}
@@ -207,5 +208,5 @@ footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
 .sector-strip span{color:var(--ink-2);margin-right:6px}
 .sector-strip a{padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600}
 .sector-strip a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
-@media(max-width:1000px){.sectors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.sectors{grid-template-columns:repeat(2,minmax(0,1fr))}.sectors .sector,.sectors .sector:nth-child(n+4){grid-column:auto}}
 @media(max-width:600px){.sectors{grid-template-columns:minmax(0,1fr)}}
