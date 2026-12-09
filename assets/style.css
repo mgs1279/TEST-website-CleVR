@@ -210,3 +210,14 @@ footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
 .sector-strip a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}
 @media(max-width:1000px){.sectors{grid-template-columns:repeat(2,minmax(0,1fr))}.sectors .sector,.sectors .sector:nth-child(n+4){grid-column:auto}}
 @media(max-width:600px){.sectors{grid-template-columns:minmax(0,1fr)}}
+
+/* Klikbare YouTube-preview: de speler laadt pas na een klik */
+.video{position:relative;display:block;max-width:880px;margin:32px auto 0;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#0b1530;box-shadow:0 20px 50px rgba(15,30,70,.18)}
+.video img{width:100%;height:100%;object-fit:cover;transition:transform .4s,opacity .3s}
+.video:hover img{transform:scale(1.03);opacity:.85}
+.video .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s}
+.video .play svg{width:36px;height:36px;margin-left:4px}
+.video:hover .play,.video:focus-visible .play{transform:scale(1.1)}
+.video .vcap{position:absolute;left:20px;bottom:20px;background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:10px 16px;font-weight:700;font-size:15px}
+.video .vcap small{display:block;font-weight:500;color:var(--ink-2);font-size:13px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
