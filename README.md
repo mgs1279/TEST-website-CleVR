@@ -4,8 +4,10 @@ Testontwerp voor een vernieuwde, verkoopgerichte versie van clevr.net.
 
 ## Pagina's
 - `index.html` home
-- `ggz.html` VR-behandeling in de GGZ
-- `training.html` forensische zorg, agressie en professionele training
+- `ggz.html` sector GGZ & forensische zorg
+- `coaching.html` sector Coaching
+- `opleiding.html` sector Opleiding & onderwijs
+- `training.html` sector Training van professionals
 - `onderzoek.html` wetenschappelijk bewijs
 - `publicaties.html` doorzoekbare bibliotheek van alle publicaties (gegevens in `assets/publicaties-data.js`)
 - `over-ons.html` verhaal, tijdlijn en partners
