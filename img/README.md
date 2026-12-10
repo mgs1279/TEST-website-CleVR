@@ -6,7 +6,7 @@ Zolang een foto ontbreekt, toont de site een blauw-groen verloop op die plek.
 
 | Bestand | Waar | Wat erop past |
 |---|---|---|
-| hero-mobiel-vr-systeem.jpg/.webp | Home, bovenaan | Mobiel VR-systeem Premium edition (staand) |
+| hero-mobiel-vr-systeem.jpg/.webp | Home, bovenaan | Mobiel VR-systeem Epic edition (staand) |
 | hero-behandeling.jpg | Niet meer in gebruik (was home, bovenaan) | Behandelaar met cliënt met VR-bril |
 | ggz-sessie.jpg | Behandeling | Cliënt in een sessie, of beeld uit een virtuele supermarkt/bus |
 | ggz-dashboard.jpg | Behandeling | Scherm waarmee de behandelaar de sessie bestuurt |
