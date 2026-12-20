@@ -94,3 +94,24 @@ ol.res{list-style:none;margin:0;padding:0}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.lib aside{position:static}.lib aside details>summary{display:flex;min-height:44px;align-items:center;font-weight:600;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:0 14px;margin-bottom:12px}.lib aside details:not([open])>.fs{display:none}.fs{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
 @media(max-width:600px){.tl{height:200px}.fs{grid-template-columns:minmax(0,1fr)}.lib dl{grid-template-columns:minmax(0,1fr)}.lib dd{margin-bottom:6px}.it .y{font-size:16px}.res button.it{grid-template-columns:3.2em minmax(0,1fr)}.lib table{font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.tl circle{transition:opacity .25s}}
+.lib-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.lib-nav a{color:#fff;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 13px}
+.lib-nav a:hover{background:rgba(255,255,255,.14)}
+.tps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.tp{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:16px 18px;text-align:left;color:inherit;display:flex;flex-direction:column;gap:6px;font:inherit;cursor:pointer}
+.tp:hover{border-color:var(--blue)}
+.tp .ty{font-size:13px;color:var(--mut);font-weight:600}
+.tp b{font-size:16px;line-height:1.35}
+.tp .m{color:var(--mut);font-size:14px}
+.tpbar{margin:18px 0 0}
+.h3p{font-size:22px;font-weight:800;margin:36px 0 6px}
+.tp.pk{border-left-color:var(--amber,#ffb400);cursor:default}
+.tp.pk a{font-size:14px;font-weight:600}
+.tp.pk span:not(.ty):not(.m){font-size:15px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:0 0 14px;background:#fff}
+.seg button{border:0;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;padding:7px 16px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.phdsum{display:flex;flex-wrap:wrap;gap:8px 36px;margin:0 0 18px}
+.phdsum div{display:flex;flex-direction:column}.phdsum b{font-size:30px;font-weight:800;line-height:1.1}.phdsum span{color:var(--mut);font-size:14px}
+td .pl{display:block;font-size:13px;white-space:nowrap}
+td .st2{display:block;color:var(--mut);font-size:12px}

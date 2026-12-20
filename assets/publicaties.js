@@ -8,8 +8,9 @@ const cnt=(arr,f)=>{const m={};arr.forEach(p=>f(p).forEach(v=>m[v]=(m[v]||0)+1))
 const yrs=P.map(p=>p.y),Y0=Math.min(...yrs),Y1=Math.max(...yrs);
 const nNum=p=>parseInt(p.n)||0;
 const lands=uniq(P.flatMap(p=>p.land));
-$('figs').innerHTML=[[P.length,'publicaties'],[D.phd.length,'proefschriften'],[D.prods.length,'CleVR-producten'],[lands.length,'landen'],[Y0+'–'+Y1,'periode']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+$('figs').innerHTML=[[P.length,'publicaties'],[D.phd.filter(r=>r.done).length,'gepromoveerden'],[D.prods.length,'CleVR-producten'],[lands.length,'landen'],[Y0+'–'+Y1,'periode']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 const opts=(el,all,m,sortByCount)=>{let ks=Object.keys(m);ks.sort(sortByCount?(a,b)=>m[b]-m[a]||a.localeCompare(b):(a,b)=>a.localeCompare(b));$(el).innerHTML=`<option value="">${all}</option>`+ks.map(k=>`<option value="${esc(k)}">${esc(k)} (${m[k]})</option>`).join('')};
+opts('fa','Alle toepassingen',cnt(P,p=>[p.ap]),1);
 opts('fp','Alle producten',cnt(P,p=>p.ps),1);
 opts('ft','Alle thema\'s',cnt(P,p=>p.ts),1);
 opts('fl','Alle landen',cnt(P,p=>p.land),1);
@@ -17,13 +18,14 @@ opts('fdg','Alle opzetten',cnt(P,p=>[p.dg]),1);
 const yo=[];for(let y=Y0;y<=Y1;y++)yo.push(y);
 $('fy1').innerHTML=yo.map(y=>`<option${y===Y0?' selected':''}>${y}</option>`).join('');
 $('fy2').innerHTML=yo.map(y=>`<option${y===Y1?' selected':''}>${y}</option>`).join('');
-const S={q:'',fp:'',ft:'',fl:'',fdg:'',y1:Y0,y2:Y1,zb:true,zw:true,so:'new'};
+const S={q:'',fa:'',fp:'',ft:'',fl:'',fdg:'',y1:Y0,y2:Y1,zb:true,zw:true,so:'new'};
 try{const s=JSON.parse(localStorage.getItem('clevr-lib')||'{}');if(s&&typeof s==='object')for(const k in S)if(k in s)S[k]=s[k]}catch(e){}
-const sync=()=>{$('q').value=S.q;for(const k of['fp','ft','fl','fdg'])$(k).value=S[k];$('fy1').value=S.y1;$('fy2').value=S.y2;$('zb').checked=S.zb;$('zw').checked=S.zw;$('so').value=S.so};
+const sync=()=>{$('q').value=S.q;for(const k of['fa','fp','ft','fl','fdg'])$(k).value=S[k];$('fy1').value=S.y1;$('fy2').value=S.y2;$('zb').checked=S.zb;$('zw').checked=S.zw;$('so').value=S.so};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const hay=P.map(p=>norm([p.t,p.au,p.src,p.th,p.prod,p.tg,p.set,p.land.join(' '),p.des,p.doi,p.y].join(' ')));
 const match=(p,i,skipYear)=>{
  if(S.q){const w=norm(S.q).split(/\s+/).filter(Boolean);if(!w.every(x=>hay[i].includes(x)))return false}
+ if(S.fa&&p.ap!==S.fa)return false;
  if(S.fp&&!p.ps.includes(S.fp))return false;
  if(S.ft&&!p.ts.includes(S.ft))return false;
  if(S.fl&&!p.land.includes(S.fl))return false;
@@ -41,7 +43,7 @@ const render=()=>{
  $('cnt').textContent=shown.length===1?'1 publicatie':shown.length+' publicaties';
  const ch=[];
  if(S.q)ch.push(['q',`Zoekterm: ${S.q}`]);
- for(const k of['fp','ft','fl','fdg'])if(S[k])ch.push([k,S[k]]);
+ for(const k of['fa','fp','ft','fl','fdg'])if(S[k])ch.push([k,S[k]]);
  if(+S.y1!==Y0||+S.y2!==Y1)ch.push(['y',+S.y1===+S.y2?`${S.y1}`:`${S.y1} t/m ${S.y2}`]);
  if(!S.zb)ch.push(['zb','Zonder bevestigd']);if(!S.zw)ch.push(['zw','Zonder waarschijnlijk']);
  $('chips').innerHTML=ch.map(([k,l])=>`<button class="chip" data-k="${k}" type="button" aria-label="Filter ${esc(l)} verwijderen">${esc(l)} ✕</button>`).join('');
@@ -69,13 +71,13 @@ const pickYear=y=>{if(+S.y1===y&&+S.y2===y){S.y1=Y0;S.y2=Y1}else{S.y1=y;S.y2=y}s
 s.addEventListener('click',e=>{const g=e.target.closest('.yr');if(g)pickYear(+g.dataset.y)});
 s.addEventListener('keydown',e=>{const g=e.target.closest('.yr');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickYear(+g.dataset.y)}});
 $('q').addEventListener('input',e=>{S.q=e.target.value.trim();render()});
-for(const k of['fp','ft','fl','fdg'])$(k).addEventListener('change',e=>{S[k]=e.target.value;render()});
+for(const k of['fa','fp','ft','fl','fdg'])$(k).addEventListener('change',e=>{S[k]=e.target.value;render()});
 $('fy1').addEventListener('change',e=>{S.y1=+e.target.value;if(S.y1>S.y2){S.y2=S.y1}sync();render()});
 $('fy2').addEventListener('change',e=>{S.y2=+e.target.value;if(S.y2<S.y1){S.y1=S.y2}sync();render()});
 $('zb').addEventListener('change',e=>{S.zb=e.target.checked;render()});
 $('zw').addEventListener('change',e=>{S.zw=e.target.checked;render()});
 $('so').addEventListener('change',e=>{S.so=e.target.value;render()});
-const reset=()=>{Object.assign(S,{q:'',fp:'',ft:'',fl:'',fdg:'',y1:Y0,y2:Y1,zb:true,zw:true});sync();render()};
+const reset=()=>{Object.assign(S,{q:'',fa:'',fp:'',ft:'',fl:'',fdg:'',y1:Y0,y2:Y1,zb:true,zw:true});sync();render()};
 $('rs').addEventListener('click',reset);
 document.addEventListener('click',e=>{if(e.target.id==='rs2')reset()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;
@@ -85,8 +87,8 @@ const dlg=$('dlg');
 const row=(l,v)=>v?`<dt>${l}</dt><dd>${v}</dd>`:'';
 const open=id=>{const p=P.find(x=>x.id.toLowerCase()===String(id).toLowerCase());if(!p)return;
  $('dc').innerHTML=`<div class="dh"><span class="y">${esc(p.yl||p.y)} · ${esc(p.type)}</span><h2 id="dt">${esc(p.t)}</h2><p>${esc(p.au)}</p><button class="x" type="button" id="dx" aria-label="Sluiten">✕</button></div>
- <div class="db"><dl>${row('Tijdschrift',`<i>${esc(p.src)}</i>`)}${row('CleVR-product',esc(p.prod))}${row('Studieopzet',esc(p.des))}${row('Aandoening of thema',esc(p.th))}${row('Doelgroep',esc(p.tg))}${row('Setting',esc(p.set))}${row('Land',esc(p.land.join(', ')))}${row('Deelnemers (n)',esc(p.n))}${row('DOI',p.doi?esc(p.doi):'')}${row('Zekerheid',zt(p.z))}</dl>
- ${p.q?`<p class="q"><b>Wat de publicatie zegt over CleVR:</b> ${esc(p.q)}</p>`:p.z==='Waarschijnlijk'?`<p class="q" style="border-color:var(--mut)">Deze publicatie hoort bij een studie of dataset waarin CleVR-software is gebruikt, maar noemt de software niet bij naam.</p>`:''}
+ <div class="db"><dl>${row('Tijdschrift',`<i>${esc(p.src)}</i>`)}${row('Toepassing',esc(p.ap))}${row('CleVR-product',esc(p.prod))}${row('Studieopzet',esc(p.des))}${row('Aandoening of thema',esc(p.th))}${row('Doelgroep',esc(p.tg))}${row('Setting',esc(p.set))}${row('Land',esc(p.land.join(', ')))}${row('Deelnemers (n)',esc(p.n))}${row('DOI',p.doi?esc(p.doi):'')}${row('Zekerheid',zt(p.z))}</dl>
+ ${p.res?`<p class="q" style="border-color:var(--blue)"><b>Uitkomsten:</b> ${esc(p.res)}</p>`:''}${p.int?`<p class="q" style="border-color:var(--mut)">Intern evaluatierapport, niet openbaar gepubliceerd.</p>`:''}${p.q?`<p class="q"><b>Wat de publicatie zegt over CleVR:</b> ${esc(p.q)}</p>`:p.z==='Waarschijnlijk'?`<p class="q" style="border-color:var(--mut)">Deze publicatie hoort bij een studie of dataset waarin CleVR-software is gebruikt, maar noemt de software niet bij naam.</p>`:''}
  <div class="acts">${p.url?`<a class="lbtn" href="${esc(p.url)}" target="_blank" rel="noopener">Lees de publicatie</a>`:''}<button class="lbtn o" type="button" id="dcp">Kopieer verwijzing</button><a class="lbtn o" href="contact.html#demo">Vraag een demo aan</a></div></div>`;
  $('dx').onclick=()=>dlg.close();
  $('dcp').onclick=async e=>{const t=`${p.au} (${p.y}). ${p.t}. ${p.src}.${p.doi?' https://doi.org/'+p.doi:''}`;try{await navigator.clipboard.writeText(t);e.target.textContent='Gekopieerd'}catch(x){e.target.textContent='Kopiëren lukte niet'}};
@@ -101,10 +103,26 @@ window.addEventListener('hashchange',fromHash);
 $('prods').innerHTML=D.prods.slice().sort((a,b)=>b.c-a.c).map(p=>`<button class="pc" type="button" data-p="${esc(p.p)}"><b>${esc(p.p)}</b><span>${esc(p.d)}</span><em>${p.c} ${p.c===1?'publicatie':'publicaties'} →</em></button>`).join('');
 $('prods').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;reset();S.fp=b.dataset.p;sync();render();$('q').scrollIntoView({behavior:'smooth',block:'start'})});
 // Proefschriften
-$('phd').innerHTML=D.phd.slice().sort((a,b)=>(+b.y||9999)-(+a.y||9999)).map(r=>`<tr><td class="n">${esc(r.y)}</td><td>${esc(r.who)}</td><td>${esc(r.t)}</td><td>${esc(r.uni)}</td><td>${esc(r.prod)}</td><td>${zt(r.z)}</td></tr>`).join('');
+const plink=r=>(r.rel||[]).filter(x=>P.some(p=>p.id===x)).sort((u,v)=>P.find(p=>p.id===u).y-P.find(p=>p.id===v).y).map(x=>{const p=P.find(q=>q.id===x);return `<a class="pl" href="#${esc(x.toLowerCase())}">${esc(p.y)}: ${esc(p.t.length>38?p.t.slice(0,36)+'…':p.t)}</a>`}).join('');
+let PH='done';
+const drawPhd=()=>{const L=D.phd.filter(r=>PH==='all'||(PH==='done'?r.done:!r.done)).sort((a,b)=>(+b.y||9999)-(+a.y||9999)||String(a.who).localeCompare(b.who));
+ $('phd').innerHTML=L.map(r=>`<tr><td class="n">${esc(r.y)}</td><td>${esc(r.who)}${!r.done||/aangekondigd/i.test(r.st)?`<span class="st2">${esc(r.st)}</span>`:''}</td><td>${esc(r.t)}</td><td>${esc(r.uni)}</td><td>${esc(r.prod)}</td><td>${zt(r.z)}</td><td>${plink(r)}</td></tr>`).join('');
+ for(const b of $('phdseg').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===PH)};
+{const dn=D.phd.filter(r=>r.done),un=uniq(dn.map(r=>String(r.uni).split(/[\/(]/)[0].trim())),ys=dn.map(r=>+r.y).filter(Boolean);
+ $('phdsum').innerHTML=[[dn.length,'gepromoveerd met CleVR-software'],[D.phd.length-dn.length,'lopende promotietrajecten'],[un.length,'universiteiten'],[Math.min(...ys)+'–'+Math.max(...ys),'promotiejaren']].map(([b,t])=>`<div><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}
+$('phdseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;PH=b.dataset.v;drawPhd()});
+drawPhd();
+$('phd').addEventListener('click',e=>{const a=e.target.closest('a.pl');if(!a)return;e.preventDefault();open(a.getAttribute('href').slice(1))});
+// Training van professionals
+{const T=P.filter(p=>p.ap==='Training van professionals').sort((a,b)=>b.y-a.y);
+ $('tps').innerHTML=T.map(p=>`<button class="tp" type="button" data-id="${esc(p.id)}"><span class="ty">${esc(p.yl||p.y)} · ${esc(p.type)}</span><b>${esc(p.t)}</b><span class="m">${esc(p.tg)}${p.set?' · '+esc(p.set):''}</span>${zt(p.z)}</button>`).join('');
+ $('tps').addEventListener('click',e=>{const b=e.target.closest('.tp');if(b)open(b.dataset.id)});
+ $('tpall').addEventListener('click',()=>{reset();S.fa='Training van professionals';sync();render();$('q').scrollIntoView({behavior:'smooth',block:'start'})});
+ $('figs').insertAdjacentHTML('beforeend',`<div><b>${T.length}</b><span>over training van professionals</span></div>`);
+ $('prk').innerHTML=(D.prk||[]).map(k=>`<article class="tp pk"><span class="ty">${k.y?esc(k.y)+' · ':''}Praktijkvoorbeeld</span><b>${esc(k.org)}</b><span>${esc(k.wat)}</span><span class="m">${esc(k.tg)}</span>${k.url?`<a href="${esc(k.url)}" target="_blank" rel="noopener">Meer informatie</a>`:''}</article>`).join('')}
 // Lopend onderzoek
 const R=D.run||[];
-if(R.length){$('lopend').hidden=false;
+if(R.length){$('lopend').hidden=false;$('navlop').hidden=false;
  const isT=h=>/titel|onderwerp|naam|project|studie/i.test(h),isS=h=>/^status/i.test(h),isU=h=>/link|url|registratie|doi/i.test(h);
  $('runs').innerHTML=R.map(r=>{const ti=r.find(([h])=>isT(h)),st=r.find(([h])=>isS(h));
   const rest=r.filter(x=>x!==ti&&x!==st);
