@@ -119,8 +119,11 @@ $('phd').addEventListener('click',e=>{const a=e.target.closest('a.pl');if(!a)ret
  $('tps').addEventListener('click',e=>{const b=e.target.closest('.tp');if(b)open(b.dataset.id)});
  $('tpall').addEventListener('click',()=>{reset();S.fa='Training van professionals';sync();render();$('q').scrollIntoView({behavior:'smooth',block:'start'})});
  $('figs').insertAdjacentHTML('beforeend',`<div><b>${T.length}</b><span>over training van professionals</span></div>`);
- $('prk').innerHTML=(D.prk||[]).map(k=>`<article class="tp pk"><span class="ty">${k.y?esc(k.y)+' · ':''}Praktijkvoorbeeld</span><b>${esc(k.org)}</b><span>${esc(k.wat)}</span><span class="m">${esc(k.tg)}</span>${k.url?`<a href="${esc(k.url)}" target="_blank" rel="noopener">Meer informatie</a>`:''}</article>`).join('')}
-// Lopend onderzoek
+ const pk=k=>`<article class="tp pk"><span class="ty">${k.y?esc(k.y)+' · ':''}Praktijkvoorbeeld</span><b>${esc(k.org)}</b><span>${esc(k.wat)}</span><span class="m">${esc(k.tg)}</span>${k.url?`<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.lk||'Meer informatie')}</a>`:''}${k.vid?`<a href="${esc(k.vid)}" target="_blank" rel="noopener">Bekijk de video</a>`:''}${(k.rel||[]).filter(x=>P.some(p=>p.id===x)).map(x=>`<a class="pr" href="#${esc(x.toLowerCase())}">Onderzoek: ${esc(P.find(p=>p.id===x).y)}, ${esc(P.find(p=>p.id===x).au.split(',')[0].replace(/ [A-Z]+$/,''))} e.a.</a>`).join('')}</article>`;
+ $('prk').innerHTML=(D.prk||[]).filter(k=>k.k!=='Behandeling').map(pk).join('');
+ const PB=(D.prk||[]).filter(k=>k.k==='Behandeling');
+ if(PB.length){$('praktijk').hidden=false;$('navprk').hidden=false;$('prk2').innerHTML=PB.map(pk).join('')}
+ $('prk2').addEventListener('click',e=>{const a=e.target.closest('a.pr');if(!a)return;e.preventDefault();open(a.getAttribute('href').slice(1))})}
 const R=D.run||[];
 if(R.length){$('lopend').hidden=false;$('navlop').hidden=false;
  const isT=h=>/titel|onderwerp|naam|project|studie/i.test(h),isS=h=>/^status/i.test(h),isU=h=>/link|url|registratie|doi/i.test(h);
@@ -129,6 +132,12 @@ if(R.length){$('lopend').hidden=false;$('navlop').hidden=false;
   const val=(h,v)=>/gerelateerd/i.test(h)?v.split(/[;,\s]+/).filter(Boolean).map(x=>P.some(p=>p.id===x)?`<a href="#${esc(x.toLowerCase())}">Bekijk publicatie</a>`:'').join(' '):isU(h)&&/^https?:\/\//.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v.replace(/^https?:\/\/(www\.)?/,'').slice(0,40))}</a>`:esc(v);
   return `<article class="rc">${st?`<span class="st">${esc(st[1])}</span>`:''}<h3>${esc(ti?ti[1]:'Lopend onderzoek')}</h3><dl>${rest.map(([h,v])=>[h,val(h,v)]).filter(([h,v])=>v).map(([h,v])=>`<dt>${esc(/gerelateerd/i.test(h)?'In de bibliotheek':h)}</dt><dd>${v}</dd>`).join('')}</dl></article>`}).join('');
  $('figs').insertAdjacentHTML('beforeend',`<div><b>${R.length}</b><span>${R.length===1?'lopend onderzoek':'lopende onderzoeken'}</span></div>`)}
+// Totalen, nog te bevestigen en achtergrondliteratuur
+{const pk=(D.prk||[]).length,ph=D.phd.length,pd=D.phd.filter(r=>r.done).length,rn=(D.run||[]).length,tc=(D.tbc||[]).length,bg=(D.bg||[]).length,A=P.length+ph+rn+pk;
+ $('tot').innerHTML=`Op deze pagina staan <b>${A+tc+bg} vermeldingen</b>. Daarvan gaan <b>${A}</b> over onderzoek en toepassingen met (waarschijnlijk) CleVR-software: ${P.length} publicaties, ${ph} proefschriften en promotietrajecten (waarvan ${pd} afgerond), ${rn} lopende onderzoeken en ${pk} praktijkvoorbeelden. Apart staan ${tc} onderzoeken waarbij het gebruik van CleVR-software <a href="#nogtebevestigen">nog te bevestigen</a> is, en ${bg} publicaties <a href="#achtergrond">achtergrondliteratuur</a>, zoals reviews. De cijfers hierboven tellen alleen bevestigd en waarschijnlijk onderzoek. Niet opgenomen zijn mediaberichten en onderzoek waarvan vaststaat dat er andere software is gebruikt.`;
+ const lst=(id,bid,arr,f,n0)=>{const A2=arr.slice().sort((a,b)=>(+b.y||9999)-(+a.y||9999));let all=false;const go=()=>{$(id).innerHTML=(all?A2:A2.slice(0,n0)).map(f).join('');$(bid).hidden=A2.length<=n0;$(bid).textContent=all?'Toon minder':`Toon alle ${A2.length}`};$(bid).addEventListener('click',()=>{all=!all;go()});go()};
+ lst('tbc','tbcm',D.tbc||[],t=>`<li><span class="ty">${t.y?esc(t.y)+' · ':''}${esc(t.k)}</span><span class="badge c">Nog te bevestigen</span><b>${esc(t.t)}</b>${t.src?`<span class="m">${esc(t.src)}</span>`:''}<p class="w">${esc(t.why)}</p>${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener">Bekijk de bron</a>`:''}</li>`,10);
+ lst('bgl','bgm',D.bg||[],b=>`<li><span class="ty">${esc(b.y)}</span><span class="badge d">Achtergrond</span><b>${esc(b.t)}</b><span class="m">${esc(b.au)}${b.src?' · <i>'+esc(b.src)+'</i>':''}</span>${b.why?`<p class="w">${esc(b.why)}</p>`:''}${b.url?`<a href="${esc(b.url)}" target="_blank" rel="noopener">Bekijk de bron</a>`:''}</li>`,10)}
 if(matchMedia('(max-width:860px)').matches)$('fd').open=false;
 sync();render();fromHash();
 }

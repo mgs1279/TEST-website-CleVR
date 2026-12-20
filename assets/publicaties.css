@@ -115,3 +115,19 @@ ol.res{list-style:none;margin:0;padding:0}
 .phdsum div{display:flex;flex-direction:column}.phdsum b{font-size:30px;font-weight:800;line-height:1.1}.phdsum span{color:var(--mut);font-size:14px}
 td .pl{display:block;font-size:13px;white-space:nowrap}
 td .st2{display:block;color:var(--mut);font-size:12px}
+.tot{margin:6px 0 20px;max-width:78ch;color:#d6e2ff;font-size:15px;line-height:1.5}
+.tot b{color:#fff}.lib .tot a{color:#fff}
+.ver{display:inline-block;margin:10px 0 0;padding:2px 10px;border:1px solid #5b7fd0;border-radius:99px;font-size:13px;font-weight:600;color:#d6e2ff}
+.lit{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lit li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--mut);border-radius:10px;padding:12px 16px}
+#tbc li{border-left-color:var(--amber)}
+.lit .ty{font-size:13px;color:var(--mut);font-weight:600}
+.lit b{display:block;font-weight:600;line-height:1.35;margin:2px 0}
+.lit .m{color:var(--mut);font-size:14px}
+.lit .w{font-size:14px;margin:4px 0 0}
+.lit a{font-size:14px;font-weight:600}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;margin-left:8px;vertical-align:1px}
+.badge.c{background:#fff1cc;color:#6b4a00}
+.badge.d{background:var(--line);color:var(--ink)}
+.more{margin-top:14px}
+.tp.pk a.pr{font-weight:600}
