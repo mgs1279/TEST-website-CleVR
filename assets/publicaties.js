@@ -55,17 +55,22 @@ const draw=()=>{
  const n=Y1-Y0+1,cw=W/n,bot=H-28;
  const by={};P.forEach((p,i)=>{(by[p.y]=by[p.y]||[]).push([p,i])});
  const maxc=Math.max(...Object.values(by).map(a=>a.length));
- const r=Math.max(3,Math.min(cw*0.3,(bot-30)/maxc/2.3,9)),step=r*2.3;
+ const r=Math.max(3,Math.min(cw*0.3,(bot-30)/maxc/2.3,9)),step=r*2.3,bars=(bot-30)/maxc/2.3<4,u=(bot-62)/maxc,bw=Math.max(6,Math.min(cw*0.62,28));
  let o=`<line x1="0" x2="${W}" y1="${bot+4}" y2="${bot+4}" stroke="#5b7fd0" stroke-width="2"/>`;
  for(let k=0;k<n;k++){const y=Y0+k,x=cw*k+cw/2,a=(by[y]||[]).sort((u,v)=>(u[0].z>v[0].z?1:-1));
   const inR=y>=+S.y1&&y<=+S.y2;
   o+=`<g class="yr" tabindex="0" role="button" data-y="${y}" aria-label="${y}: ${a.length} publicaties"><rect class="hit" x="${cw*k+1}" y="0" width="${cw-2}" height="${H}" rx="6" fill="#fff" fill-opacity="${+S.y1===y&&+S.y2===y?.12:0}"/>`;
-  a.forEach(([p,i],j)=>{const on=match(p,i,true)&&inR,cy=bot-r-4-j*step;o+=p.z==='Bevestigd'?`<circle cx="${x}" cy="${cy}" r="${r}" fill="#2fc27a" opacity="${on?1:.22}"/>`:`<circle cx="${x}" cy="${cy}" r="${r-1}" fill="none" stroke="#bcd0ff" stroke-width="2" opacity="${on?1:.22}"/>`});
-  if(a.length)o+=`<text x="${x}" y="${bot-a.length*step-8}" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">${a.length}</text>`;
+  if(bars){let yy=bot+2;const seg=(c,bev,on)=>{if(!c)return;const h=c*u;yy-=h;o+=bev?`<rect x="${x-bw/2}" y="${yy}" width="${bw}" height="${Math.max(h-1,1)}" rx="2" fill="#2fc27a" opacity="${on?1:.25}"/>`:`<rect x="${x-bw/2+1}" y="${yy+1}" width="${bw-2}" height="${Math.max(h-2,1)}" rx="2" fill="#bcd0ff" fill-opacity="${on?.18:.05}" stroke="#bcd0ff" stroke-width="2" opacity="${on?1:.3}"/>`};
+   const cnt=f=>a.filter(([p,i])=>f(p,i)).length,M=(p,i)=>match(p,i,true)&&inR;
+   seg(cnt((p,i)=>p.z==='Bevestigd'&&M(p,i)),1,1);seg(cnt((p,i)=>p.z==='Bevestigd'&&!M(p,i)),1,0);seg(cnt((p,i)=>p.z!=='Bevestigd'&&M(p,i)),0,1);seg(cnt((p,i)=>p.z!=='Bevestigd'&&!M(p,i)),0,0)}
+  else a.forEach(([p,i],j)=>{const on=match(p,i,true)&&inR,cy=bot-r-4-j*step;o+=p.z==='Bevestigd'?`<circle cx="${x}" cy="${cy}" r="${r}" fill="#2fc27a" opacity="${on?1:.22}"/>`:`<circle cx="${x}" cy="${cy}" r="${r-1}" fill="none" stroke="#bcd0ff" stroke-width="2" opacity="${on?1:.22}"/>`});
+  const nB=a.filter(([p])=>p.z==='Bevestigd').length,nW=a.length-nB,fs=cw<30?11:12;
+  if(a.length&&bars){const t=bot-a.length*u;o+=`<title>${y}: ${nB} bevestigd, ${nW} waarschijnlijk, ${a.length} totaal</title>`+`<text x="${x}" y="${t-34}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">${a.length}</text>`+`<text x="${x}" y="${t-19}" text-anchor="middle" fill="#bcd0ff" font-size="${fs}" font-weight="600">${nW||''}</text>`+`<text x="${x}" y="${t-5}" text-anchor="middle" fill="#2fc27a" font-size="${fs}" font-weight="700">${nB||''}</text>`}
+  else if(a.length)o+=`<text x="${x}" y="${bot-a.length*(bars?u:step)-8}" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">${a.length}</text>`;
   const lab=W<520?(k%3===0||y===Y1):(W<820?k%2===0||y===Y1:true);
   if(lab)o+=`<text x="${x}" y="${H-6}" text-anchor="middle" fill="#bcd0ff" font-size="13">${W<700?"'"+String(y).slice(2):y}</text>`;
   o+=`</g>`}
- s.innerHTML=o};
+ s.innerHTML=o;const nb=P.filter(p=>p.z==='Bevestigd').length;$('tkb').textContent=nb;$('tkw').textContent=P.length-nb;$('tkt').textContent=P.length};
 const ro=new ResizeObserver(draw);ro.observe(s);
 const pickYear=y=>{if(+S.y1===y&&+S.y2===y){S.y1=Y0;S.y2=Y1}else{S.y1=y;S.y2=y}sync();render();$('res').scrollIntoView({behavior:'smooth',block:'start'})};
 s.addEventListener('click',e=>{const g=e.target.closest('.yr');if(g)pickYear(+g.dataset.y)});
