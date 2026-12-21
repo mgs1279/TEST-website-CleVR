@@ -14,6 +14,7 @@
 .tl svg{position:absolute;inset:0;width:100%;height:100%}
 .tl .yr{cursor:pointer}
 .tl .yr:focus{outline:none}.tl .yr:focus rect.hit{stroke:#fff;stroke-width:2}
+.tlkey b{color:#fff}
 .tlkey{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:#bcd0ff;padding:10px 0 18px}
 .tlkey i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .lib-main{padding-block:28px 48px}
