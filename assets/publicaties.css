@@ -123,7 +123,7 @@ td .st2{display:block;color:var(--mut);font-size:12px}
 #tbc li{border-left-color:var(--amber)}
 .lit .ty{font-size:13px;color:var(--mut);font-weight:600}
 .lit b{display:block;font-weight:600;line-height:1.35;margin:2px 0}
-.lit .m{color:var(--mut);font-size:14px}
+.lit .m{display:block;color:var(--mut);font-size:14px}
 .lit .w{font-size:14px;margin:4px 0 0}
 .lit a{font-size:14px;font-weight:600}
 .badge{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;margin-left:8px;vertical-align:1px}
